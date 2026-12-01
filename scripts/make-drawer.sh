@@ -5,7 +5,8 @@
 #
 #   AROS_TARGET=mainline scripts/make-drawer.sh <release-name>
 #
-# <release-name> is the AROS release label, for example 3.14.0-aros1.
+# <release-name> is <version>-r<revision>, for example 3.14.0-r9
+# The revision counts our builds of one upstream version.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -49,8 +50,8 @@ python3 "$SCRIPT_DIR/make-icon.py" "$ICON_PNG" "$DRAWER/pragtical.info" --type t
 python3 "$SCRIPT_DIR/make-icon.py" "$ICON_PNG" "$STAGE/Pragtical.info" --type drawer
 
 # Package description for apkg-pack, one per target.
-REVISION="${RELEASE##*-aros}"
-case "$REVISION" in ''|*[!0-9]*) echo "make-drawer: release name must end in -aros<number>" >&2; exit 1 ;; esac
+REVISION="${RELEASE##*-r}"
+case "$REVISION" in ''|*[!0-9]*) echo "make-drawer: release name must end in -r<number>" >&2; exit 1 ;; esac
 case "$AROS_TARGET" in
   raspi)    PKG_ARCH=aarch64; PKG_ABI=v1;  RUNTIME_LIBS="posixc.library stdc.library stdcio.library" ;;
   mainline) PKG_ARCH=x86_64;  PKG_ABI=v1;  RUNTIME_LIBS="posixc.library stdc.library stdcio.library" ;;

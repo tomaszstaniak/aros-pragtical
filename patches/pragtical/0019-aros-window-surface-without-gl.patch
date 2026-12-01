@@ -1,0 +1,37 @@
+Title: 0019-aros-window-surface-without-gl
+Repository: pragtical
+Base-Commit: 5c05f09e081833b581fb5ecd10e64963dec87f03
+Requires: 0018-aros-close-sdl-at-exit.patch
+Author: aros-pragtical project
+Date: 2026-12-01
+Upstream-Status: local-only
+Scope: AROS only, src/renderer/backend/surface.c.
+
+Problem:
+  SDL3 presents the window surface through an OpenGL texture unless SDL_HINT_FRAMEBUFFER_ACCELERATION says otherwise. On AROS nightlies from 2026-11-24, where gl.library creates a context, SDL then recreates the system window when it is shown, and the GL context stays with the closed first window: the editor window stays empty on VGA, VirGL and other drivers.
+Solution:
+  The surface backend draws on the CPU, so on AROS it sets SDL_HINT_FRAMEBUFFER_ACCELERATION to 0 unless the user set it. SDL then copies the surface straight into the window.
+Validation:
+  2026-12-01, mainline nightly 20261124 under QEMU with VGA and with VirGL: without the patch the window stayed grey while the editor ran (a minimal SDL3 window-surface program showed the same delay and loss); with it the welcome screen and an open document are drawn. SDL3 trace: the frames go through AROS_UpdateWindowFramebuffer, no softpipe context is created.
+Removal:
+  Drop when Pragtical uses the shared aros-sdl kit, whose SDL3 keeps the GL context with a recreated window (kit patch 0015); a CPU backend still has no reason to go through OpenGL.
+
+diff --git a/src/renderer/backend/surface.c b/src/renderer/backend/surface.c
+index faca9fbf..2424d47e 100644
+--- a/src/renderer/backend/surface.c
++++ b/src/renderer/backend/surface.c
+@@ -10,6 +10,14 @@ static bool surface_init_window(UNUSED RenWindow *ren) {
+   const char *acceleration = SDL_GetHint(SDL_HINT_FRAMEBUFFER_ACCELERATION);
+   if (!acceleration || !*acceleration)
+     SDL_SetHint(SDL_HINT_FRAMEBUFFER_ACCELERATION, "1");
++#elif defined(__AROS__)
++  /* The surface backend draws on the CPU. Without this hint SDL3 presents
++  ** the window surface through an OpenGL texture, and on AROS that texture
++  ** stays tied to the first system window when SDL recreates it on show:
++  ** the window then stays empty. Copy the surface to the window directly. */
++  const char *acceleration = SDL_GetHint(SDL_HINT_FRAMEBUFFER_ACCELERATION);
++  if (!acceleration || !*acceleration)
++    SDL_SetHint(SDL_HINT_FRAMEBUFFER_ACCELERATION, "0");
+ #endif
+   return true;
+ }

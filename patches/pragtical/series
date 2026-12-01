@@ -15,3 +15,4 @@
 0015-aros-system-menu-only.patch
 0016-dirmonitor-stop-threads-at-exit.patch
 0018-aros-close-sdl-at-exit.patch
+0019-aros-window-surface-without-gl.patch
