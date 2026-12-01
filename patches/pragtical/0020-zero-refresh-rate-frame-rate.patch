@@ -1,0 +1,32 @@
+Title: 0020-zero-refresh-rate-frame-rate
+Repository: pragtical
+Base-Commit: 5c05f09e081833b581fb5ecd10e64963dec87f03
+Requires: 0019-aros-window-surface-without-gl.patch
+Author: aros-pragtical project
+Date: 2026-12-01
+Upstream-Status: candidate
+Scope: data/core/init.lua, all platforms
+
+Problem:
+  system.get_display_info() returns the display's refresh rate, and a display that reports none gives 0. core.init used it as DEFAULT_FPS and config.fps, so the time of the first frame was 1/0 seconds away: the main loop kept running but never drew a frame, and the surface backend shows the window only after the first frame. With an NVIDIA card on mainline AROS, SDL3 reported 0 Hz and Pragtical never opened its window.
+Solution:
+  core.init uses 60 frames per second when the reported rate is missing or below 1. The refresh-rate event path already ignores a missing rate.
+Validation:
+  not-run
+Removal:
+  Fill in when this is a workaround; permanent fixes say so here.
+
+diff --git a/data/core/init.lua b/data/core/init.lua
+index 381b9b85..7482b692 100644
+--- a/data/core/init.lua
++++ b/data/core/init.lua
+@@ -447,6 +447,9 @@ end
+ 
+ function core.init()
+   DEFAULT_SCALE, DEFAULT_FPS = system.get_display_info()
++  -- A display that reports no refresh rate gives 0, and a frame rate of 0
++  -- would put the first frame infinitely far away: the window never appears.
++  if not DEFAULT_FPS or DEFAULT_FPS < 1 then DEFAULT_FPS = 60 end
+   SCALE = tonumber(os.getenv("PRAGTICAL_SCALE")) or DEFAULT_SCALE
+ 
+   -- load config after scale detection for flags that depend on it
