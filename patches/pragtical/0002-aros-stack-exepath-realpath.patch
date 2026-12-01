@@ -1,6 +1,6 @@
 Title: 0002-aros-stack-exepath-realpath
 Repository: pragtical
-Base-Commit: 5c05f09e081833b581fb5ecd10e64963dec87f03
+Base-Commit: 862c173c6e278de024afd2c986f120a44e52aeb8
 Requires: 0001-aros-shmem-and-process-stubs.patch
 Author: aros-pragtical project
 Date: 2026-09-20
@@ -17,10 +17,10 @@ Removal:
   Keep the AROS path handling. Revisit the __stack declaration when the target startup code honors it and runtime checks no longer require an explicit Shell stack.
 
 diff --git a/src/api/system.c b/src/api/system.c
-index b7996950..f9a71789 100644
+index 42c18f0e2e9e0df67c3bb8a9e66947842ec07fa6..e05295a27565eca7f0bb557158cd1013919e6406 100644
 --- a/src/api/system.c
 +++ b/src/api/system.c
-@@ -791,6 +791,16 @@ static int f_list_dir(lua_State *L) {
+@@ -806,6 +806,16 @@ static int f_list_dir(lua_State *L) {
    #define realpath(x, y) _wfullpath(y, x, MAX_PATH)
  #endif
  
@@ -37,7 +37,7 @@ index b7996950..f9a71789 100644
  static int f_absolute_path(lua_State *L) {
    const char *path = luaL_checkstring(L, 1);
  #ifdef _WIN32
-@@ -803,13 +813,23 @@ static int f_absolute_path(lua_State *L) {
+@@ -818,13 +828,23 @@ static int f_absolute_path(lua_State *L) {
  
    char *res = utfconv_wctoutf8(wfullpath);
    SDL_free(wfullpath);
@@ -63,7 +63,7 @@ index b7996950..f9a71789 100644
  
  
 diff --git a/src/main.c b/src/main.c
-index 76b7ba86..405f6ff4 100644
+index 76b7ba86d94c2c8e75c6baec9447bbc7c5cd158b..405f6ff449ba8b869a8a3e34e8a26bb6810965e6 100644
 --- a/src/main.c
 +++ b/src/main.c
 @@ -10,6 +10,12 @@

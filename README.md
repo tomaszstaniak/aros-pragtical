@@ -1,8 +1,8 @@
 # Pragtical for AROS
 
-This repository contains the build recipe, tests and patch series for a Pragtical 3.14.0 port to AROS with SDL3. Release 3.14.0 revision 11 covers x86_64 mainline AROS (ABIv1) and the Raspberry Pi on nightly builds from 2026-11-24; x86_64 ABIv11 distributions and older nightlies use 3.14.0-aros7.
+This repository contains the build recipe, tests and patch series for a Pragtical 3.16.0 port to AROS with SDL3. Release 3.16.0 revision 1 covers x86_64 mainline AROS (ABIv1) and the Raspberry Pi on nightly builds from 2026-11-24, and x86_64 ABIv11 distributions.
 
-Pragtical 3.14.0 has passed bounded checks on each target covering start, editing, saving, changes made outside the editor and the extracted package; the Raspberry Pi build was run under QEMU only. These checks do not qualify the full plugin ecosystem or every editor feature.
+Pragtical 3.16.0 has passed bounded checks on each target covering start, editing, saving and the extracted package; the Raspberry Pi build was run under QEMU only. These checks do not qualify the full plugin ecosystem or every editor feature.
 
 ## Downloads
 

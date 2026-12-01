@@ -1,6 +1,6 @@
 Title: 0006-aros-volume-parent
 Repository: pragtical
-Base-Commit: 5c05f09e081833b581fb5ecd10e64963dec87f03
+Base-Commit: 862c173c6e278de024afd2c986f120a44e52aeb8
 Requires: 0005-aros-save-as-volume-root.patch
 Author: aros-pragtical project
 Date: 2026-11-01
@@ -18,10 +18,10 @@ Removal:
   Remove when the pinned upstream contains the merged equivalent and the focused regression plus both x86_64 runtime checks pass.
 
 diff --git a/data/core/common.lua b/data/core/common.lua
-index 07ce9cca..337727ec 100644
+index 80e88b43e460a3efb8227f97b7bd404f8102b8f1..73122aeb8c675da78bccf3d98ac72f5e9a9739f0 100644
 --- a/data/core/common.lua
 +++ b/data/core/common.lua
-@@ -652,6 +652,10 @@ end
+@@ -667,6 +667,10 @@ end
  ---@return string|nil
  function common.dirname(path)
    local dirname = path:match("(.+)["..PATHSEP.."][^"..PATHSEP.."]+$")

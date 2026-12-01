@@ -1,6 +1,6 @@
 Title: 0004-aros-home-global
 Repository: pragtical
-Base-Commit: 5c05f09e081833b581fb5ecd10e64963dec87f03
+Base-Commit: 862c173c6e278de024afd2c986f120a44e52aeb8
 Requires: 0003-aros-absolute-paths.patch
 Author: aros-pragtical project
 Date: 2026-09-20
@@ -17,10 +17,10 @@ Removal:
   Remove when the pinned upstream provides equivalent missing-HOME behavior and the AROS new-file and save checks pass.
 
 diff --git a/data/core/common.lua b/data/core/common.lua
-index 555aef70..07ce9cca 100644
+index 873de72178dab129aaf61a6bc9810cb8a83df9d7..80e88b43e460a3efb8227f97b7bd404f8102b8f1 100644
 --- a/data/core/common.lua
 +++ b/data/core/common.lua
-@@ -663,8 +663,9 @@ end
+@@ -678,8 +678,9 @@ end
  ---@param text string
  ---@return string
  function common.home_encode(text)
@@ -32,7 +32,7 @@ index 555aef70..07ce9cca 100644
      -- ensure we don't replace if the text is just "$HOME" or "$HOME/" so
      -- it must have a "/" following the $HOME and some characters following.
      if string.find(text, PATHSEP, dir_pos, true) == dir_pos and #text > dir_pos then
-@@ -692,7 +693,8 @@ end
+@@ -707,7 +708,8 @@ end
  ---@param text string
  ---@return string
  function common.home_expand(text)
@@ -43,7 +43,7 @@ index 555aef70..07ce9cca 100644
  
  
 diff --git a/data/core/start.lua b/data/core/start.lua
-index aa04fec7..615ae473 100644
+index c98e669bbe10d5b6aba4ea8eacc8e0447bd25b73..a985c497a39a6b3fe98abf4104673fb257b3206c 100644
 --- a/data/core/start.lua
 +++ b/data/core/start.lua
 @@ -12,6 +12,12 @@ SCALE = 1.0

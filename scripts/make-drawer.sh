@@ -5,7 +5,7 @@
 #
 #   AROS_TARGET=mainline scripts/make-drawer.sh <release-name>
 #
-# <release-name> is <version>-r<revision>, for example 3.14.0-r9
+# <release-name> is <version>-r<revision>, for example 3.16.0-r1
 # The revision counts our builds of one upstream version.
 set -euo pipefail
 

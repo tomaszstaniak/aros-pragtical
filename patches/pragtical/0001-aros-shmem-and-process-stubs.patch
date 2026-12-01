@@ -1,6 +1,6 @@
 Title: 0001-aros-shmem-and-process-stubs
 Repository: pragtical
-Base-Commit: 5c05f09e081833b581fb5ecd10e64963dec87f03
+Base-Commit: 862c173c6e278de024afd2c986f120a44e52aeb8
 Requires: none
 Author: aros-pragtical project
 Date: 2026-09-20
@@ -17,7 +17,7 @@ Removal:
   Replace the local implementations when tested AROS process spawning and cross-process shared memory are available.
 
 diff --git a/src/api/process.c b/src/api/process.c
-index 3b664289..6fb06e4e 100644
+index 3b664289ca080efcebb91287af3c09dc038b2a3c..6fb06e4ed0559b93ca7c7ca0b1c912c488221833 100644
 --- a/src/api/process.c
 +++ b/src/api/process.c
 @@ -768,7 +768,7 @@ static bool set_property_or_fail(SDL_PropertiesID props, bool ok) {
@@ -63,7 +63,7 @@ index 3b664289..6fb06e4e 100644
    SDL_Process *process = NULL;
    SDL_PropertiesID props = 0;
 diff --git a/src/api/shmem.c b/src/api/shmem.c
-index e5e9e54d..0e6d2989 100644
+index e5e9e54d0d4ef0419f8b89c0f2a7ed2d4a2c0f76..0e6d2989447d37eb2071afd266f6970128709ed7 100644
 --- a/src/api/shmem.c
 +++ b/src/api/shmem.c
 @@ -23,6 +23,9 @@

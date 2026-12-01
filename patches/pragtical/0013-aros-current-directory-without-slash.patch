@@ -1,6 +1,6 @@
 Title: 0013-aros-current-directory-without-slash
 Repository: pragtical
-Base-Commit: 5c05f09e081833b581fb5ecd10e64963dec87f03
+Base-Commit: 862c173c6e278de024afd2c986f120a44e52aeb8
 Requires: 0012-aros-volume-path-before-realpath.patch
 Author: aros-pragtical project
 Date: 2026-11-15
@@ -17,10 +17,10 @@ Removal:
   Permanent.
 
 diff --git a/src/api/system.c b/src/api/system.c
-index 7fcce90a..e5a9bc4d 100644
+index 17b8e4ac4022d113334177f5cb600ff863d99ec5..df7479a41018083cefbd519f4c8655de7508f7cb 100644
 --- a/src/api/system.c
 +++ b/src/api/system.c
-@@ -855,8 +855,14 @@ static int f_absolute_path(lua_State *L) {
+@@ -870,8 +870,14 @@ static int f_absolute_path(lua_State *L) {
     * the current AmigaDOS directory. */
    if (path[0] == '\0' || strcmp(path, ".") == 0 || strcmp(path, "./") == 0) {
      char *cwd = SDL_GetCurrentDirectory();

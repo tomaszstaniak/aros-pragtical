@@ -1,6 +1,6 @@
 Title: 0015-aros-system-menu-only
 Repository: pragtical
-Base-Commit: 5c05f09e081833b581fb5ecd10e64963dec87f03
+Base-Commit: 862c173c6e278de024afd2c986f120a44e52aeb8
 Requires: 0014-aros-system-window-border.patch
 Author: aros-pragtical project
 Date: 2026-11-16
@@ -17,7 +17,7 @@ Removal:
   Permanent for the AROS port.
 
 diff --git a/data/core/config.lua b/data/core/config.lua
-index 29e5875b..3260e97c 100644
+index 1b2d2794876541a7a69f5ac15e8d5f45aff10958..272a9f3ddecfb791f116ff866b52eeca86720819 100644
 --- a/data/core/config.lua
 +++ b/data/core/config.lua
 @@ -12,9 +12,10 @@ config.renderer = "default"
@@ -34,10 +34,10 @@ index 29e5875b..3260e97c 100644
  ---Keep the maximum FPS locked to current display refresh rate.
  ---
 diff --git a/data/plugins/settings.lua b/data/plugins/settings.lua
-index 8facdc6a..07ed7322 100644
+index 1b035e6dcb5a595eaa467282d5d7eb2583702ca8..ec5597bdf86bb16e994acee7f1db7e2816d55443 100644
 --- a/data/plugins/settings.lua
 +++ b/data/plugins/settings.lua
-@@ -506,7 +506,7 @@ settings.add("User Interface",
+@@ -540,7 +540,7 @@ settings.add("User Interface",
        description = "Show the application menu bar on the top or inside the title bar in borderless mode.",
        path = "show_menubar",
        type = settings.type.TOGGLE,

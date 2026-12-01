@@ -1,6 +1,6 @@
 Title: 0003-aros-absolute-paths
 Repository: pragtical
-Base-Commit: 5c05f09e081833b581fb5ecd10e64963dec87f03
+Base-Commit: 862c173c6e278de024afd2c986f120a44e52aeb8
 Requires: 0002-aros-stack-exepath-realpath.patch
 Author: aros-pragtical project
 Date: 2026-09-20
@@ -17,10 +17,10 @@ Removal:
   Remove only when the pinned upstream contains equivalent AROS path handling and both x86_64 targets pass their regressions.
 
 diff --git a/data/core/common.lua b/data/core/common.lua
-index 5c6edd0f..555aef70 100644
+index 7408e91d5f28180989496a55e9f5b98b8f9de641..873de72178dab129aaf61a6bc9810cb8a83df9d7 100644
 --- a/data/core/common.lua
 +++ b/data/core/common.lua
-@@ -784,6 +784,12 @@ end
+@@ -799,6 +799,12 @@ end
  ---@param path string
  ---@return boolean
  function common.is_absolute_path(path)
@@ -34,10 +34,10 @@ index 5c6edd0f..555aef70 100644
  end
  
 diff --git a/src/api/system.c b/src/api/system.c
-index f9a71789..1781d5fb 100644
+index e05295a27565eca7f0bb557158cd1013919e6406..7f94f47c226091ad620d92370305444426380bba 100644
 --- a/src/api/system.c
 +++ b/src/api/system.c
-@@ -32,6 +32,15 @@
+@@ -33,6 +33,15 @@
  #ifdef __linux__
    #include <sys/vfs.h>
  #endif
@@ -53,7 +53,7 @@ index f9a71789..1781d5fb 100644
  #endif
  
  #define dialogfinished_event_name "dialogfinished"
-@@ -747,6 +756,16 @@ static int f_chdir(lua_State *L) {
+@@ -762,6 +771,16 @@ static int f_chdir(lua_State *L) {
    if (wpath == NULL) { return luaL_error(L, UTFCONV_ERROR_INVALID_CONVERSION ); }
    int err = _wchdir(wpath);
    SDL_free(wpath);
@@ -70,7 +70,7 @@ index f9a71789..1781d5fb 100644
  #else
    int err = chdir(path);
  #endif
-@@ -791,16 +810,6 @@ static int f_list_dir(lua_State *L) {
+@@ -806,16 +825,6 @@ static int f_list_dir(lua_State *L) {
    #define realpath(x, y) _wfullpath(y, x, MAX_PATH)
  #endif
  
@@ -87,7 +87,7 @@ index f9a71789..1781d5fb 100644
  static int f_absolute_path(lua_State *L) {
    const char *path = luaL_checkstring(L, 1);
  #ifdef _WIN32
-@@ -819,10 +828,33 @@ static int f_absolute_path(lua_State *L) {
+@@ -834,10 +843,33 @@ static int f_absolute_path(lua_State *L) {
    return 1;
  #elif defined(__AROS__)
    char resolved[PATH_MAX];

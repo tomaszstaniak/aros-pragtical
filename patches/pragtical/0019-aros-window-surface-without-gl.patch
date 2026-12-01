@@ -1,6 +1,6 @@
 Title: 0019-aros-window-surface-without-gl
 Repository: pragtical
-Base-Commit: 5c05f09e081833b581fb5ecd10e64963dec87f03
+Base-Commit: 862c173c6e278de024afd2c986f120a44e52aeb8
 Requires: 0018-aros-close-sdl-at-exit.patch
 Author: aros-pragtical project
 Date: 2026-12-01
@@ -17,7 +17,7 @@ Removal:
   Drop when Pragtical uses the shared aros-sdl kit, whose SDL3 keeps the GL context with a recreated window (kit patch 0015); a CPU backend still has no reason to go through OpenGL.
 
 diff --git a/src/renderer/backend/surface.c b/src/renderer/backend/surface.c
-index faca9fbf..2424d47e 100644
+index faca9fbf17a7087cb9aff183d47d1a261bc2df34..2424d47e3a0abc5c319cb23b9f21b553dd0a73f9 100644
 --- a/src/renderer/backend/surface.c
 +++ b/src/renderer/backend/surface.c
 @@ -10,6 +10,14 @@ static bool surface_init_window(UNUSED RenWindow *ren) {

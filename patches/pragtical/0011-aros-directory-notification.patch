@@ -1,6 +1,6 @@
 Title: 0011-aros-directory-notification
 Repository: pragtical
-Base-Commit: 5c05f09e081833b581fb5ecd10e64963dec87f03
+Base-Commit: 862c173c6e278de024afd2c986f120a44e52aeb8
 Requires: 0010-tokenizer-resume-zero-state.patch
 Author: aros-pragtical project
 Date: 2026-11-15
@@ -17,7 +17,7 @@ Removal:
   Permanent. The RAM/SFS restriction can go when FAT reports changes inside a watched directory.
 
 diff --git a/meson_options.txt b/meson_options.txt
-index 8c083ed9..a2e0988b 100644
+index df46cec3fff716478546b25a3e2f1a32a966ed00..b7cbb020d337e56a34ba8efa30aaa6685d9139e7 100644
 --- a/meson_options.txt
 +++ b/meson_options.txt
 @@ -3,7 +3,7 @@ option('source-only', type : 'boolean', value : false, description: 'Configure s
@@ -30,7 +30,7 @@ index 8c083ed9..a2e0988b 100644
  option('use_system_lua', type : 'boolean', value : false, description: 'Prefer System Lua over the meson wrap')
  option('extra_colors', type : 'boolean', value : true, description: 'Include additional colors')
 diff --git a/src/api/dirmonitor.c b/src/api/dirmonitor.c
-index 858c942b..cde46408 100644
+index 858c942bd42afc946897e6a1d3c90ba7cbc9fa09..cde46408766e86d405e0804ac4a7f556876ce2b5 100644
 --- a/src/api/dirmonitor.c
 +++ b/src/api/dirmonitor.c
 @@ -35,6 +35,9 @@ static struct dirmonitor_backend* const backends[] = {
@@ -45,7 +45,7 @@ index 858c942b..cde46408 100644
  #endif
 diff --git a/src/api/dirmonitor/aros.c b/src/api/dirmonitor/aros.c
 new file mode 100644
-index 00000000..0ac78657
+index 0000000000000000000000000000000000000000..0ac78657687e8a1b07c602bf11a2d4b9ea7a6e1f
 --- /dev/null
 +++ b/src/api/dirmonitor/aros.c
 @@ -0,0 +1,281 @@
@@ -331,7 +331,7 @@ index 00000000..0ac78657
 +  .get_mode = get_mode_dirmonitor,
 +};
 diff --git a/src/api/dirmonitor/dirmonitor.h b/src/api/dirmonitor/dirmonitor.h
-index 46913483..ce6f3e1b 100644
+index 4691348312af12552d83a2b7ee8af5b5766b3edd..ce6f3e1b292cf737bfca655dd130b51ef460bf0f 100644
 --- a/src/api/dirmonitor/dirmonitor.h
 +++ b/src/api/dirmonitor/dirmonitor.h
 @@ -12,6 +12,7 @@ struct dirmonitor_backend {
@@ -343,10 +343,10 @@ index 46913483..ce6f3e1b 100644
  extern struct dirmonitor_backend dirmonitor_fsevents;
  extern struct dirmonitor_backend dirmonitor_inodewatcher;
 diff --git a/src/meson.build b/src/meson.build
-index 96fb367d..d04083ef 100644
+index d94085f7be598f38457a43798eee60d2d02ea678..092aac037833eff85d7f739a618012b82c0ab66a 100644
 --- a/src/meson.build
 +++ b/src/meson.build
-@@ -96,6 +96,10 @@ if dirmonitor_backends.length() == 0
+@@ -109,6 +109,10 @@ if dirmonitor_backends.length() == 0
          dirmonitor_backends += 'win32'
      endif
  
@@ -357,7 +357,7 @@ index 96fb367d..d04083ef 100644
      dirmonitor_backends += 'dummy'
  endif
  
-@@ -120,6 +124,9 @@ foreach backend : dirmonitor_backends
+@@ -133,6 +137,9 @@ foreach backend : dirmonitor_backends
      elif backend == 'win32'
          pragtical_sources += 'api' / 'dirmonitor' / 'win32.c'
          pragtical_cargs += '-DDIRMONITOR_WIN32'

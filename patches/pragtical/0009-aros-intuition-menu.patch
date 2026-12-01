@@ -1,6 +1,6 @@
 Title: 0009-aros-intuition-menu
 Repository: pragtical
-Base-Commit: 5c05f09e081833b581fb5ecd10e64963dec87f03
+Base-Commit: 862c173c6e278de024afd2c986f120a44e52aeb8
 Requires: 0008-lua54-language-test-env.patch
 Author: aros-pragtical project
 Date: 2026-11-15
@@ -17,10 +17,10 @@ Removal:
   Permanent AROS integration; remove only if equivalent native menu support is provided elsewhere.
 
 diff --git a/data/core/init.lua b/data/core/init.lua
-index 63a35437..c9ef916a 100644
+index fef051d500ad9035308853f6c12fde8a43715432..ae3f6f8c1068fe3c40fc5e7bf714eb93fbfa8ae4 100644
 --- a/data/core/init.lua
 +++ b/data/core/init.lua
-@@ -1674,6 +1674,11 @@ function core.on_event(type, ...)
+@@ -1684,6 +1684,11 @@ function core.on_event(type, ...)
        core.active_file_dialogs[id] = nil
        callback(status, result)
      end
@@ -33,7 +33,7 @@ index 63a35437..c9ef916a 100644
      core.root_view:on_focus_lost(...)
    elseif type == "quit" then
 diff --git a/src/api/system.c b/src/api/system.c
-index 1781d5fb..a07a1168 100644
+index 7f94f47c226091ad620d92370305444426380bba..6f3992135bfc9f88c464196a161c57e23339c7da 100644
 --- a/src/api/system.c
 +++ b/src/api/system.c
 @@ -15,6 +15,7 @@
@@ -44,7 +44,7 @@ index 1781d5fb..a07a1168 100644
  #include "../system_events.h"
  #ifdef _WIN32
    #include <direct.h>
-@@ -473,6 +474,13 @@ top:
+@@ -475,6 +476,13 @@ top:
        }
  
      default:
@@ -60,7 +60,7 @@ index 1781d5fb..a07a1168 100644
          CustomEventCallback cec = get_custom_event_callback_by_type(e.type);
 diff --git a/src/aros_menu.c b/src/aros_menu.c
 new file mode 100644
-index 00000000..a2e33e16
+index 0000000000000000000000000000000000000000..a2e33e165e0fa262f7d238e37bd58311646dae00
 --- /dev/null
 +++ b/src/aros_menu.c
 @@ -0,0 +1,59 @@
@@ -125,7 +125,7 @@ index 00000000..a2e33e16
 +#endif
 diff --git a/src/aros_menu.h b/src/aros_menu.h
 new file mode 100644
-index 00000000..f12e5537
+index 0000000000000000000000000000000000000000..f12e55376de7d259485ce300237fc3bb577a85be
 --- /dev/null
 +++ b/src/aros_menu.h
 @@ -0,0 +1,16 @@
@@ -146,7 +146,7 @@ index 00000000..f12e5537
 +#endif
 +#endif
 diff --git a/src/main.c b/src/main.c
-index 405f6ff4..dff13090 100644
+index 405f6ff449ba8b869a8a3e34e8a26bb6810965e6..dff13090e104c86d577cc0c4641be10f8bbecf7e 100644
 --- a/src/main.c
 +++ b/src/main.c
 @@ -9,6 +9,7 @@
@@ -169,12 +169,12 @@ index 405f6ff4..dff13090 100644
    AppState *app = SDL_calloc(1, sizeof(AppState));
    if (!app) {
 diff --git a/src/meson.build b/src/meson.build
-index c54a6ecb..96fb367d 100644
+index 8b9df6f69d9b974095b34449a5e54d37d04a3d8c..d94085f7be598f38457a43798eee60d2d02ea678 100644
 --- a/src/meson.build
 +++ b/src/meson.build
-@@ -34,6 +34,10 @@ pragtical_sources = [
-     'main.c',
- ]
+@@ -48,6 +48,10 @@ else
+     endif
+ endif
  
 +if host_machine.system() == 'aros'
 +    pragtical_sources += 'aros_menu.c'

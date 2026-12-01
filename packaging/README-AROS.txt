@@ -1,8 +1,8 @@
-Pragtical 3.14.0 for AROS
+Pragtical 3.16.0 for AROS
 =========================
 
 Pragtical is a lightweight code editor written in C and Lua. This is an
-AROS build of upstream version 3.14.0:
+AROS build of upstream version 3.16.0:
 https://github.com/pragtical/pragtical
 
 Archives
@@ -37,7 +37,7 @@ you update, copy your user drawer into the new version.
 What works
 ----------
 
-- Editing, syntax highlighting for 116 languages, 79 colour themes.
+- Editing, syntax highlighting for 117 languages, 78 colour themes.
 - Project tree, find in files, autocompletion, code folding, diff view,
   line wrapping, macros, workspaces, the settings window.
 - Native AROS menus.

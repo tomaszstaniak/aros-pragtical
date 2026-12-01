@@ -1,6 +1,6 @@
 Title: 0016-dirmonitor-stop-threads-at-exit
 Repository: pragtical
-Base-Commit: 5c05f09e081833b581fb5ecd10e64963dec87f03
+Base-Commit: 862c173c6e278de024afd2c986f120a44e52aeb8
 Requires: 0015-aros-system-menu-only.patch
 Author: aros-pragtical project
 Date: 2026-11-18
@@ -17,7 +17,7 @@ Removal:
   Permanent fix.
 
 diff --git a/src/api/dirmonitor.c b/src/api/dirmonitor.c
-index cde46408..2acfcadd 100644
+index cde46408766e86d405e0804ac4a7f556876ce2b5..2acfcaddbb6496064108381761b30a3ba14d3ca6 100644
 --- a/src/api/dirmonitor.c
 +++ b/src/api/dirmonitor.c
 @@ -16,8 +16,16 @@ struct dirmonitor {

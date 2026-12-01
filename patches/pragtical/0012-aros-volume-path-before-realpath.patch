@@ -1,6 +1,6 @@
 Title: 0012-aros-volume-path-before-realpath
 Repository: pragtical
-Base-Commit: 5c05f09e081833b581fb5ecd10e64963dec87f03
+Base-Commit: 862c173c6e278de024afd2c986f120a44e52aeb8
 Requires: 0011-aros-directory-notification.patch
 Author: aros-pragtical project
 Date: 2026-11-15
@@ -17,10 +17,10 @@ Removal:
   Permanent.
 
 diff --git a/src/api/system.c b/src/api/system.c
-index a07a1168..7fcce90a 100644
+index 6f3992135bfc9f88c464196a161c57e23339c7da..17b8e4ac4022d113334177f5cb600ff863d99ec5 100644
 --- a/src/api/system.c
 +++ b/src/api/system.c
-@@ -836,6 +836,17 @@ static int f_absolute_path(lua_State *L) {
+@@ -851,6 +851,17 @@ static int f_absolute_path(lua_State *L) {
    return 1;
  #elif defined(__AROS__)
    char resolved[PATH_MAX];

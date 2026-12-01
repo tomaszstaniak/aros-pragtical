@@ -1,13 +1,13 @@
 ---
 type: guide
-updated: 2026-11-15
+updated: 2026-12-01
 ---
 
 # Development
 
 ## Supported scope
 
-The port is based on Pragtical 3.14.0 and SDL3 3.4.12. The current targets are:
+The port is based on Pragtical 3.16.0 and SDL3 3.4.12. The current targets are:
 
 | Target | Selector used by the scripts | Verification scope |
 |---|---|---|
@@ -127,10 +127,10 @@ A portable drawer needs the `pragtical` executable, its upstream `data/` and `do
 Assemble the drawer from a finished build and create its archive with:
 
 ```sh
-AROS_TARGET=mainline scripts/make-drawer.sh 3.14.0-r9
+AROS_TARGET=mainline scripts/make-drawer.sh 3.16.0-r1
 AROS_TARGET=mainline scripts/package.sh \
   build/mainline/drawer/Pragtical \
-  dist/3.14.0-r9/Pragtical-3.14.0-r9-aros-x86_64-abiv1-pc.zip
+  dist/3.16.0-r1/Pragtical-3.16.0-r1-aros-x86_64-abiv1-pc.zip
 ```
 
 `make-drawer.sh` takes the program and its data from `meson install`, adds the licence, `packaging/README-AROS.txt`, the launcher, the icons (`scripts/make-icon.py`, stack 8000000 in the program icon), a `BUILD-MANIFEST.json` without machine paths and the apkg package description. The number after `-r` in the release name is the package revision. `package.sh` needs `APKG_PACK` to point at `apkg-pack.pyz`.

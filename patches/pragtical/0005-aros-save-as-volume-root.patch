@@ -1,6 +1,6 @@
 Title: 0005-aros-save-as-volume-root
 Repository: pragtical
-Base-Commit: 5c05f09e081833b581fb5ecd10e64963dec87f03
+Base-Commit: 862c173c6e278de024afd2c986f120a44e52aeb8
 Requires: 0004-aros-home-global.patch
 Author: aros-pragtical project
 Date: 2026-11-01
@@ -18,10 +18,10 @@ Removal:
   Remove when the pinned upstream contains the merged equivalent and the focused regression plus both x86_64 runtime checks pass.
 
 diff --git a/data/core/commands/doc.lua b/data/core/commands/doc.lua
-index 3696def2..042b556e 100644
+index cb85dee641578954b173024fd87a36c7af71e477..a7fb29e04e9c832f08c19d3088868222308f940f 100644
 --- a/data/core/commands/doc.lua
 +++ b/data/core/commands/doc.lua
-@@ -848,9 +848,19 @@ command.add(can_save, {
+@@ -870,9 +870,19 @@ command.add(can_save, {
      if dv.doc.filename then
        text = dv.doc.filename
      elseif last_doc and last_doc.filename then
